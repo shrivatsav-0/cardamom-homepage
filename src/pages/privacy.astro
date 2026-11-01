@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy · Cardamom"
+  description="Cardamom Privacy Policy: Zero cloud transmission, hardware-backed AES-256-GCM encryption, on-device AI/OCR, and total user data sovereignty."
+  currentPath="/privacy"
+>
+  <div class="dh">
+    <span class="eyebrow"><i></i>Legal</span>
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <span class="pill">Effective November 1, 2026</span>
+      <span class="pill">Cardamom: Private Offline Digital Wallet &amp; Document Organizer</span>
+    </div>
+    <p class="lead">
+      Cardamom is built from the ground up on a fundamental commitment:{' '}
+      <strong>
+        your personal documents, payment cards, identity records, and biometric credentials belong to you and stay
+        strictly on your device.
+      </strong>
+    </p>
+  </div>
+
+  <div class="tldr">
+    <h2>The short version</h2>
+    <ul>
+      <li>No remote servers, cloud databases or user accounts exist.</li>
+      <li>Zero analytics SDKs, advertising trackers, or crash-reporting libraries are embedded.</li>
+      <li>All records are AES-256-GCM encrypted on your phone and processed on-device.</li>
+    </ul>
+  </div>
+
+  <div class="secs">
+    <article class="sec">
+      <div class="n">1</div>
+      <h2>Zero Cloud Transmission &amp; No Remote Servers</h2>
+      <ul>
+        <li>Cardamom operates <strong>100% offline-first</strong>.</li>
+        <li>We run <strong>no remote servers</strong>, maintain <strong>no cloud databases</strong>, and host <strong>no user accounts</strong>.</li>
+        <li>Cardamom contains <strong>zero analytics SDKs, zero telemetry collectors, zero crash trackers, and zero advertising libraries</strong>.</li>
+        <li>Your camera feed, scanned images, card numbers, and document files are processed directly in your device’s memory and written only to your phone’s local internal storage.</li>
+      </ul>
+    </article>
+
+    <article class="sec">
+      <div class="n">2</div>
+      <h2>Hardware-Backed Local Cryptography</h2>
+      <ul>
+        <li>Every stored wallet card, document record, and extracted attribute is encrypted at rest using <strong>AES-256-GCM</strong>.</li>
+        <li>Cryptographic keys are generated and protected within the <strong>hardware-backed Android Keystore</strong> (utilizing StrongBox or TEE where supported by your hardware).</li>
+        <li>Plaintext records cannot be decrypted or accessed outside the authenticated application context.</li>
+      </ul>
+    </article>
+
+    <article class="sec">
+      <div class="n">3</div>
+      <h2>On-Device AI &amp; OCR Text Recognition</h2>
+      <ul>
+        <li>Text recognition, barcode detection, and document segmentation execute <strong>strictly on-device</strong> using embedded Google ML Kit and optional local neural networks (PaddleOCR).</li>
+        <li>No image bytes, captured frames, or OCR transcriptions are ever uploaded, transmitted, or queried against external API endpoints.</li>
+      </ul>
+    </article>
+
+    <article class="sec">
+      <div class="n">4</div>
+      <h2>Biometric App Lock &amp; Screen Security</h2>
+      <ul>
+        <li>Cardamom integrates Android BiometricPrompt (<code>BIOMETRIC_STRONG</code> / device credential lock).</li>
+        <li>When enabled, biometric authentication is verified locally by the Android OS framework; Cardamom neither sees nor stores your biometric data.</li>
+        <li><strong>FLAG_SECURE</strong> is enforced across the application to prevent screen recorders, the Android Recent Apps thumbnail cache, and shoulder-surfers from capturing your sensitive credentials.</li>
+      </ul>
+    </article>
+
+    <article class="sec">
+      <div class="n">5</div>
+      <h2>Backups &amp; User Custody</h2>
+      <ul>
+        <li>When you export a backup, the file is encrypted with a key derived from your custom passphrase using <strong>Argon2id (or PBKDF2 with 600,000 iterations)</strong> and encrypted via <strong>AES-256-GCM</strong>.</li>
+        <li>You maintain 100% custody and control of your <code>.cardamom</code> backup files.</li>
+        <li>The developers have zero access to your backup passwords and cannot recover lost passphrases.</li>
+      </ul>
+    </article>
+
+    <article class="sec">
+      <div class="n">6</div>
+      <h2>Complete Data Deletion</h2>
+      <ul>
+        <li>When you delete a card or document, its plaintext record, encrypted database entry, and associated thumbnail image files are immediately and permanently erased from your device filesystem.</li>
+        <li>Uninstalling the application completely wipes all encrypted records and keys.</li>
+      </ul>
+    </article>
+
+    <article class="sec">
+      <div class="n">7</div>
+      <h2>Open Source &amp; Verifiable</h2>
+      <p>
+        Cardamom is open source under the <strong>Apache 2.0 license</strong>. Its source code and build pipelines are
+        publicly auditable at{' '}
+        <a href="https://github.com/shrivatsav-0/cardamom" target="_blank" rel="noopener noreferrer">
+          github.com/shrivatsav-0/cardamom
+        </a>.
+      </p>
+    </article>
+
+    <article class="sec">
+      <div class="n">8</div>
+      <h2>Contact &amp; Inquiries</h2>
+      <p>For questions, vulnerability disclosures, or security reviews:</p>
+      <ul>
+        <li><strong>Repository:</strong> <a href="https://github.com/shrivatsav-0/cardamom" target="_blank" rel="noopener noreferrer">https://github.com/shrivatsav-0/cardamom</a></li>
+        <li><strong>Issues:</strong> <a href="https://github.com/shrivatsav-0/cardamom/issues" target="_blank" rel="noopener noreferrer">https://github.com/shrivatsav-0/cardamom/issues</a></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

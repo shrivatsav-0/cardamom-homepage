@@ -1,0 +1,117 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  size?: number;
+  class?: string;
+  alt?: string;
+}
+
+const {
+  size = 32,
+  class: className = '',
+  alt = 'Cardamom logo',
+} = Astro.props;
+
+// Look for user-provided logo files in public/, assets/, or src/assets/
+function resolveLogo() {
+  const searchDirs = [
+    path.resolve('public'),
+    path.resolve('assets'),
+    path.resolve('src/assets'),
+  ];
+
+  const preferredNames = [
+    'logo.svg',
+    'Logo.svg',
+    'Logo@2x.png',
+    'logo.png',
+    'Logo.png',
+    'logo.webp',
+    'cardamom-icon.svg',
+  ];
+
+  for (const name of preferredNames) {
+    for (const dir of searchDirs) {
+      const fullPath = path.join(dir, name);
+      if (fs.existsSync(fullPath)) {
+        const isSvg = name.toLowerCase().endsWith('.svg');
+        const isPngOrRaster = /\.(png|jpe?g|webp)$/i.test(name);
+        return {
+          found: true,
+          name,
+          fullPath,
+          isSvg,
+          isRaster: isPngOrRaster,
+          publicSrc: `/${path.basename(name)}`,
+        };
+      }
+    }
+  }
+
+  return { found: false };
+}
+
+const logo = resolveLogo();
+let svgContent = '';
+
+if (logo.found && logo.isSvg && logo.fullPath) {
+  try {
+    const raw = fs.readFileSync(logo.fullPath, 'utf8');
+    // Strip c2pa metadata chunk if present for cleaner inline rendering
+    svgContent = raw.replace(/<metadata>[\s\S]*?<\/metadata>/g, '').trim();
+    // Replace outer svg attributes to match size and class
+    svgContent = svgContent.replace(/<svg\b([^>]*)>/, (_match, attrs) => {
+      const cleanAttrs = attrs
+        .replace(/\b(width|height|class|role|aria-label)=["'][^"']*["']/g, '')
+        .trim();
+      return `<svg ${cleanAttrs} width="${size}" height="${size}" class="${className}" role="img" aria-label="${alt}">`;
+    });
+  } catch (err) {
+    console.error('Error reading SVG logo:', err);
+  }
+}
+---
+
+{logo.found && logo.isRaster ? (
+  <img
+    src={logo.publicSrc}
+    width={size}
+    height={size}
+    alt={alt}
+    class={className}
+    loading="eager"
+    decoding="async"
+  />
+) : svgContent ? (
+  <Fragment set:html={svgContent} />
+) : (
+  <svg
+    class={className}
+    width={size}
+    height={size}
+    viewBox="0 0 120 120"
+    role="img"
+    aria-label={alt}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <rect width="120" height="120" rx="28" fill="#161616" />
+    <g transform="rotate(-20 60 62)">
+      <rect x="35" y="26" width="50" height="68" rx="10" fill="#A8D8B4" />
+    </g>
+    <g transform="rotate(-8 60 62)">
+      <rect x="35" y="26" width="50" height="68" rx="10" fill="#F6B04B" />
+    </g>
+    <g transform="rotate(8 60 62)">
+      <rect x="35" y="26" width="50" height="68" rx="10" fill="#F5C842" />
+      <circle cx="47" cy="40" r="5" fill="#161616" />
+      <rect x="43" y="68" width="3" height="18" fill="#161616" />
+      <rect x="49" y="68" width="2" height="18" fill="#161616" />
+      <rect x="53" y="68" width="4" height="18" fill="#161616" />
+      <rect x="60" y="68" width="2" height="18" fill="#161616" />
+      <rect x="65" y="68" width="3" height="18" fill="#161616" />
+      <rect x="71" y="68" width="2" height="18" fill="#161616" />
+    </g>
+  </svg>
+)}

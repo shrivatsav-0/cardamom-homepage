@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const screenshots = [
+  { src: '/screenshots/cardamom-01-wallet.png', alt: 'Wallet with a student ID card' },
+  { src: '/screenshots/cardamom-02-scan.png', alt: 'Scanning a card with the camera' },
+  { src: '/screenshots/cardamom-03-on-device-ai.png', alt: 'On-device AI review screen' },
+  { src: '/screenshots/cardamom-04-flip.png', alt: 'Card flip in 3D' },
+  { src: '/screenshots/cardamom-05-documents.png', alt: 'Multi-page documents' },
+  { src: '/screenshots/cardamom-06-codes.png', alt: 'Eight barcode and QR code types' },
+  { src: '/screenshots/cardamom-07-widgets.png', alt: 'Home-screen widgets' },
+  { src: '/screenshots/cardamom-08-backup.png', alt: 'Encrypted backup screen' },
+];
+
+const features = [
+  { num: '1', kind: 'k1', title: 'Flippable 3D cards', desc: 'Swipe or tap and the card turns over, front to back, like the real one.' },
+  { num: '2', kind: 'k2', title: '100% offline', desc: 'No remote servers, no analytics, no crash telemetry, no tracking SDKs.' },
+  { num: '3', kind: 'k3', title: 'Hardware-backed encryption', desc: 'AES-256-GCM at rest, with keys held in the Android Keystore.' },
+  { num: '4', kind: 'k4', title: 'On-device AI and OCR', desc: 'Text is read locally in milliseconds, in Latin and Devanagari scripts.' },
+  { num: '5', kind: 'k2', title: 'Multi-page scanner', desc: 'Scan several pages, then swipe through them right from the home screen.' },
+  { num: '6', kind: 'k3', title: 'Both sides captured', desc: 'Keep a digital card and the original photo or PDF, with a zoomable viewer.' },
+  { num: '7', kind: 'k4', title: '8 code types', desc: 'QR, Code 128, Code 39, EAN-13, EAN-8, UPC-A, PDF-417 and Aztec.' },
+  { num: '8', kind: 'k1', title: 'Backups you own', desc: 'Export an encrypted .cardamom file locked with your own passphrase.', isCode: true },
+];
+
+const stats = [
+  { stat: '0', label: 'remote servers or user accounts' },
+  { stat: '0', label: 'analytics, telemetry or ad libraries' },
+  { stat: '256', label: 'bit AES-GCM encryption at rest' },
+];
+---
+
+<BaseLayout
+  title="Cardamom: Private Offline Digital Wallet"
+  description="Cardamom is a private, offline-first digital wallet and document organizer for Android. No servers, no accounts, no tracking."
+  currentPath="/"
+>
+  <section class="hero">
+    <span class="eyebrow"><i></i>Free · Open source · For Android</span>
+    <h1>Your wallet.<br /><em>Zero cloud.</em></h1>
+    <p class="lead">
+      Cardamom is a private, offline-first wallet and document organizer. Your cards, IDs, tickets and documents stay
+      encrypted on your phone. There are no accounts and no servers.
+    </p>
+    <div class="cta">
+      <a class="btn p" href="https://github.com/shrivatsav-0/cardamom" target="_blank" rel="noopener noreferrer">
+        View source on GitHub
+      </a>
+      <a class="btn t" href="/privacy">Read the privacy policy</a>
+    </div>
+  </section>
+
+  <div class="gal" aria-label="App screenshots">
+    {screenshots.map((s) => (
+      <figure>
+        <img loading="lazy" width="432" height="768" alt={s.alt} src={s.src} />
+      </figure>
+    ))}
+  </div>
+
+  <h2 class="sh">Built different</h2>
+  <div class="grid">
+    {features.map((f) => (
+      <div class={`card ${f.kind}`}>
+        <div class="dot">{f.num}</div>
+        <h3>{f.title}</h3>
+        <p>
+          {f.isCode ? (
+            <>
+              Export an encrypted <code style="font-size: .9em">.cardamom</code> file locked with your own passphrase.
+            </>
+          ) : (
+            f.desc
+          )}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  <div class="band">
+    {stats.map((s) => (
+      <div>
+        <b>{s.stat}</b>
+        <span>{s.label}</span>
+      </div>
+    ))}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  // Handle incoming hash links from legacy bookmarks (#privacy, #terms)
+  (function () {
+    const hash = (window.location.hash || '').replace('#', '').toLowerCase();
+    if (hash === 'privacy') {
+      window.location.replace('/privacy');
+    } else if (hash === 'terms') {
+      window.location.replace('/terms');
+    }
+  })();
+</script>

@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+---
+
+<footer class="foot">
+  <div class="foot-brand-col">
+    <a class="foot-brand" href="/" aria-label="Cardamom Home">
+      <Logo size={28} class="foot-logo" />
+      <span>Cardamom</span>
+    </a>
+    <div class="foot-copy">
+      <span>© 2026 Cardamom · Apache License 2.0</span>
+    </div>
+  </div>
+  <nav aria-label="Footer navigation">
+    <a href="/">Home</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="https://github.com/shrivatsav-0/cardamom" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</footer>
+
+<style>
+  .foot-logo {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 7px;
+  }
+</style>

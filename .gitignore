@@ -1,0 +1,10 @@
+# Build & Cache
+dist/
+.astro/
+node_modules/
+
+# Env & OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
