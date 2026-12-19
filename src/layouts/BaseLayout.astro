@@ -36,6 +36,16 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://cardamom
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/cardamom-icon.svg" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <Header currentPath={currentPath} />

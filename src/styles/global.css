@@ -159,9 +159,72 @@ main.wrap {
   flex-shrink: 0;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .tabs {
   display: flex;
   gap: 4px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  background: rgba(127, 127, 127, 0.14);
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+  background: rgba(127, 127, 127, 0.26);
+  transform: scale(1.05);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
 }
 
 .tabs a {
@@ -209,6 +272,7 @@ main.wrap {
   border-radius: 50%;
   background: var(--yellow);
   display: inline-block;
+  flex-shrink: 0;
 }
 
 h1 {
@@ -274,6 +338,12 @@ h1 em {
 .btn.t {
   background: var(--c3);
   color: var(--ink);
+}
+
+.btn.play {
+  background: var(--c4);
+  color: var(--ink);
+  border: 1px solid var(--line);
 }
 
 /* Gallery: Grid of 2 rows and 4 columns */
@@ -660,6 +730,10 @@ h2.sh {
   .tabs a {
     padding: 7px 11px;
     font-size: 13.5px;
+  }
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
   }
   .foot {
     flex-direction: column;
