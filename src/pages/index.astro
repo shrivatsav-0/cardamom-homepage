@@ -14,7 +14,7 @@ const screenshots = [
 
 const features = [
   { num: '1', kind: 'k1', title: 'Flippable 3D cards', desc: 'Swipe or tap and the card turns over, front to back, like the real one.' },
-  { num: '2', kind: 'k2', title: '100% offline', desc: 'No remote servers, no analytics, no crash telemetry, no tracking SDKs.' },
+  { num: '2', kind: 'k2', title: 'On-device by design', desc: 'Cards, images and documents stay on your phone. No analytics, crash telemetry or tracking SDKs.' },
   { num: '3', kind: 'k3', title: 'Hardware-backed encryption', desc: 'AES-256-GCM at rest, with keys held in the Android Keystore.' },
   { num: '4', kind: 'k4', title: 'On-device AI and OCR', desc: 'Text is read locally in milliseconds, in Latin and Devanagari scripts.' },
   { num: '5', kind: 'k2', title: 'Multi-page scanner', desc: 'Scan several pages, then swipe through them right from the home screen.' },
@@ -24,7 +24,7 @@ const features = [
 ];
 
 const stats = [
-  { stat: '0', label: 'remote servers or user accounts' },
+  { stat: '0', label: 'user accounts or cloud databases' },
   { stat: '0', label: 'analytics, telemetry or ad libraries' },
   { stat: '256', label: 'bit AES-GCM encryption at rest' },
 ];
@@ -32,15 +32,15 @@ const stats = [
 
 <BaseLayout
   title="Cardamom: Private Offline Digital Wallet"
-  description="Cardamom is a private, offline-first digital wallet and document organizer for Android. No servers, no accounts, no tracking."
+  description="Cardamom is a private, offline-first digital wallet and document organizer for Android. Cards and documents stay on your device, with no accounts, no cloud databases and no tracking."
   currentPath="/"
 >
   <section class="hero">
-    <span class="eyebrow"><i></i>Free · Open source · Launching on Google Play soon</span>
-    <h1>Your wallet.<br /><em>Zero cloud.</em></h1>
+    <span class="eyebrow"><i></i>Free · Open source · Google Play release pending</span>
+    <h1>Your wallet.<br /><em>On your device.</em></h1>
     <p class="lead">
       Cardamom is a private, offline-first wallet and document organizer. Your cards, IDs, tickets and documents stay
-      encrypted on your phone. There are no accounts and no servers.
+      encrypted on your phone. OCR runs locally, with no accounts, no cloud database and no analytics.
     </p>
     <div class="cta">
       <a
@@ -52,7 +52,7 @@ const stats = [
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.34V3.154c0-.517.224-.998.61-1.34zm1.42-.855l11.27 6.506-2.48 2.48L4.97 1.094l.06-.135zm12.48 7.205l2.89 1.669c1.07.618 1.07 2.164 0 2.782l-2.89 1.669-2.71-2.71 2.71-2.71zm-1.21 8.371L5.03 23.041l-.06-.135 8.85-8.851 2.48 2.48z" />
         </svg>
-        Check if it's live on Google Play
+        Google Play (not live yet)
       </a>
       <a class="btn p" href="https://github.com/shrivatsav-0/cardamom" target="_blank" rel="noopener noreferrer">
         View source on GitHub
